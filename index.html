@@ -1,14 +1,115 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carnaval</title>
+    <title>Document</title>
     <link rel="stylesheet" href="index.css">
+
 </head>
+
 <body>
-    <div>
-        <img src="/imagens/desfile de carnaval.jpg" alt="">
-    </div>
+    <header>
+        <h1>Sobre o carnaval</h1>
+        <nav class="navegacao">
+            <ul>
+                <li><a href="index.html">Carnaval</a></li>
+                <li><a href="roupas.html">Roupas</a></li>
+                <li><a href="desfile.html">Desfiles</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="container"></div>
+        <h2 class="titulo">Origem do carnaval</h2>
+        <p>O Carnaval é uma festa popular com origens muito antigas, que mistura tradições pagãs e religiosas:</p>
+        <div class="lista_origens">
+            <h3>Origens antigas:</h3>
+            <p>As raízes do Carnaval remontam a festas da Antiguidade, como as celebrações em homenagem a deuses da
+                fertilidade na Mesopotâmia e as festas do deus do vinho, como as Dionisíacas, na Grécia Antiga. Em Roma
+                Antiga, havia festas como as Saturnálias, marcadas por banquetes, fantasias e inversão de papéis
+                sociais.</p>
+            <h3>Origens religiosas:</h3>
+            <p>Com o crescimento do Cristianismo na Europa (periodo medeval), a festa passou a ser associada ao período
+                que antecede a Quaresma — os 40 dias de preparação para a Páscoa. O nome “Carnaval” provavelmente vem do
+                latim carne vale, que significa “adeus à carne”, indicando o início do jejum.</p>
+        </div>
+        <div class="expancao">
+            <h2 class="titulo">Expanção pelo mundo</h2>
+            <div class="lista_expancao">
+                <p>A tradição se espalhou pela Europa e depois para as Américas durante a colonização. Cada país adaptou
+                    a festa à sua cultura:<br>
+                    <br>No Brasil, misturou influências europeias, africanas e indígenas, tornando-se famoso pelos
+                    desfiles das escolas de samba.<br>
+                    <img src="/imagens/rua no carnaval.jpg" alt="Um desfile no Brasil"><br>
+                    <br>Na Veneza, o Carnaval ficou conhecido pelas máscaras sofisticadas.<br>
+                    <img src="imagens/carnaval_venezuela.jpg" alt="Carnaval na Venezuela"><br>
+                    <br>Em Nova Orleans, destaca-se o Mardi Gras, com desfiles e colares coloridos.<br>
+                    <img src="imagens/mardi_gras.jpeg" alt="">
+                </p>
+                <p>Atualmente, o Carnaval é uma das maiores festas populares do mundo, marcada por música, dança,
+                    fantasias e celebrações de rua. Para os participantes, nomes carnavalescos e personagens únicos
+                    fazem parte dessa tradição cultural; descubra o seu preenchendo nosso formulário abaixo.</p>
+            </div>
+        </div>
+        <!-- Formulário de Nome Carnavalesco -->
+        <div class="formulario-carnaval">
+            <h3>Descubra seu Nome Carnavalesco</h3>
+
+            <form id="formCarnaval">
+                <label for="nomeReal">Seu Nome:</label>
+                <input type="text" id="nomeReal" required>
+
+                <label for="estilo">Estilo que você prefere:</label>
+                <select id="estilo" required>
+                    <option value="alegre">Alegre</option>
+                    <option value="brilhante">Brilhante</option>
+                    <option value="misterioso">Misterioso</option>
+                    <option value="foliao">Folião</option>
+                </select>
+
+                <button type="submit">Gerar Nome Carnavalesco</button>
+            </form>
+
+            <p id="resultadoCarnaval"></p>
+        </div>
+        </div>
+    </main>
+    <footer>
+        <p>Todos os direitos reservados &reg &copy</p>
+    </footer>
+    <script>
+        document.getElementById("formCarnaval").addEventListener("submit", function (e) {
+            e.preventDefault(); // Não recarrega a página
+
+            const nomeReal = document.getElementById("nomeReal").value.trim();
+            const estilo = document.getElementById("estilo").value;
+
+            let prefixo = "";
+            let sufixo = "";
+
+            // Escolhe prefixos e sufixos com base no estilo
+            if (estilo === "alegre") {
+                prefixo = "Alegria";
+                sufixo = "do Samba";
+            } else if (estilo === "brilhante") {
+                prefixo = "Brilho";
+                sufixo = "Estelar";
+            } else if (estilo === "misterioso") {
+                prefixo = "Sombra";
+                sufixo = "Carnavalesco";
+            } else if (estilo === "foliao") {
+                prefixo = "Folião";
+                sufixo = "da Avenida";
+            }
+
+            const nomeCarnaval = prefixo + " " + nomeReal + " " + sufixo;
+
+            document.getElementById("resultadoCarnaval").innerText =
+                "Seu nome carnavalesco é: " + nomeCarnaval + " 🎭";
+        });
+    </script>
 </body>
+
 </html>
